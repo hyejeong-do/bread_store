@@ -30,15 +30,15 @@
 
 | 기능 ID | 기능 | 코드(파일:함수) | 테스트(ID → 이름) | 검증 기준 번호 |
 |---|---|---|---|---|
-| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | catalog/pricing.py:회원가 계산(새), catalog/templatetags/member.py:member_price, catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, catalog/context_processors.py:member (공용), templates/partials/header_extra.html (공용) | T-PRICING-001-FUNC-001 → test_p1_basic_sees_list_price_everywhere | P1 |
-| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | catalog/pricing.py:회원가 계산(새), catalog/templatetags/member.py:member_price, catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create | T-PRICING-002-FUNC-001 → test_p2_gold_price_floors_below_10_won | P2 |
-| F-PRICING-003 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다 | catalog/pricing.py:회원가 계산(새), catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, catalog/shop_views.py:order_complete | T-PRICING-003-FUNC-001 → test_p3_line_and_total_add_up | P3 |
-| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | catalog/pricing.py:할인율 읽기(새), catalog/templatetags/member.py:배너 할인율 필터(새), catalog/context_processors.py:member (공용), templates/partials/header_extra.html (공용) | T-PRICING-004-FUNC-001 → test_p4_banner_rate_matches_applied_rate | P4 |
-| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다 | catalog/pricing.py:회원가 계산(새), catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, catalog/shop_views.py:order_complete | T-PRICING-005-REG-001 → test_c1_cart_unit_matches_detail_price | C1 |
-| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | catalog/pricing.py:할인율 읽기와 회원가 계산(새), catalog/templatetags/member.py:member_price, catalog/templatetags/member.py:배너 할인율 필터(새), catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, templates/partials/header_extra.html (공용) | T-PRICING-006-REG-001 → test_g1_all_five_screens_follow_rate_setting | G1 |
+| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | catalog/pricing.py:member_price, catalog/templatetags/member.py:member_price, catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, catalog/context_processors.py:member (공용), templates/partials/header_extra.html (공용) | T-PRICING-001-FUNC-001 → test_p1_basic_sees_list_price_everywhere | P1 |
+| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | catalog/pricing.py:member_price, catalog/pricing.py:discount_rate, catalog/templatetags/member.py:member_price, catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create | T-PRICING-002-FUNC-001 → test_p2_gold_price_floors_below_10_won | P2 |
+| F-PRICING-003 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다 | catalog/pricing.py:member_price, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, catalog/shop_views.py:order_complete | T-PRICING-003-FUNC-001 → test_p3_line_and_total_add_up | P3 |
+| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | catalog/pricing.py:discount_rate (공용), catalog/templatetags/member.py:discount_rate (공용), catalog/context_processors.py:member (공용), templates/partials/header_extra.html (공용) | T-PRICING-004-FUNC-001 → test_p4_banner_rate_matches_applied_rate | P4 |
+| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다 | catalog/pricing.py:member_price, catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, catalog/shop_views.py:order_complete | T-PRICING-005-REG-001 → test_c1_cart_unit_matches_detail_price | C1 |
+| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | catalog/pricing.py:discount_rate, catalog/pricing.py:member_price, catalog/templatetags/member.py:member_price, catalog/templatetags/member.py:discount_rate, catalog/shop_views.py:product_detail, catalog/shop_views.py:cart_view, catalog/shop_views.py:order_create, templates/partials/header_extra.html (공용) | T-PRICING-006-REG-001 → test_g1_all_five_screens_follow_rate_setting | G1 |
 | F-PRICING-007 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다 | catalog/의 .py 전부, templates/의 .html 전부(source_report가 훑는다) | T-PRICING-007-REG-001 → test_g2_rate_read_from_one_setting_no_literals | G2 |
 
-- 고친 뒤 `templates/partials/header_extra.html`이 `member.py`를 load하면 `catalog/templatetags/member.py`와 `catalog/pricing.py`도 모든 화면에서 실행된다. 수정 단계에서 실제로 그렇게 됐는지 보고 「공용 코드」 표에 더한다.
+- 고친 뒤 `templates/partials/header_extra.html`이 `{% load member %}`를 하고 배너에서 `discount_rate` 필터를 부른다. 그래서 `catalog/templatetags/member.py`와 `catalog/pricing.py`도 모든 화면에서 실행된다(골드일 때 할인율 읽기). 「공용 코드」 표에 더했다.
 
 ## 문제 3 픽업 예약
 
@@ -66,6 +66,8 @@
 |---|---|
 | templates/base.html | 모든 화면 템플릿이 확장한다(`templates/catalog/*.html`, `templates/reservations/*.html`) |
 | templates/partials/header_extra.html | `templates/base.html:57`이 포함한다 |
+| catalog/templatetags/member.py | `templates/partials/header_extra.html:1`이 load하고 `:11` 배너가 `discount_rate` 필터를 부른다 |
+| catalog/pricing.py | `catalog/templatetags/member.py`가 부른다(배너의 할인율 읽기) |
 | templates/partials/nav_extra.html | `templates/base.html:55`가 포함한다 |
 | catalog/context_processors.py:member | `bakery/settings.py:43`이 모든 템플릿 렌더에 부른다 |
 | bakery/settings.py | 모든 요청이 읽는다 |
